@@ -1,0 +1,395 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'tn6096618@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    // --- Validation Helpers ---
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        isValidOptStr(data, 'email', 160) &&
+        (!('avatarIndex' in data) || (data.avatarIndex is int && data.avatarIndex >= 0 && data.avatarIndex <= 20)) &&
+        data.xp is int && data.xp >= 0 && data.xp <= 10000000 &&
+        data.level is int && data.level >= 1 && data.level <= 500 &&
+        data.coins is int && data.coins >= 0 && data.coins <= 10000000 &&
+        data.streak is int && data.streak >= 0 && data.streak <= 10000 &&
+        (!('longestStreak' in data) || (data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000)) &&
+        isValidOptStr(data, 'lastActiveDate', 20) &&
+        (!('streakFreezes' in data) || (data.streakFreezes is int && data.streakFreezes >= 0 && data.streakFreezes <= 10)) &&
+        (!('voiceAccent' in data) || data.voiceAccent in ['en-US', 'en-GB']) &&
+        (!('voiceSpeed' in data) || (data.voiceSpeed is number && data.voiceSpeed >= 0.5 && data.voiceSpeed <= 2.0)) &&
+        isValidOptStr(data, 'voiceName', 120) &&
+        isValidOptStr(data, 'equippedHair', 60) &&
+        isValidOptStr(data, 'equippedOutfit', 60) &&
+        isValidOptStr(data, 'equippedAccessory', 60) &&
+        isValidOptStr(data, 'equippedAura', 60) &&
+        (!('unlockedItems' in data) || (data.unlockedItems is list && data.unlockedItems.size() <= 100 && (data.unlockedItems.size() == 0 || data.unlockedItems[0] is string))) &&
+        (!('detectiveSolved' in data) || (data.detectiveSolved is int && data.detectiveSolved >= 0 && data.detectiveSolved <= 10000)) &&
+        (!('storiesCompleted' in data) || (data.storiesCompleted is int && data.storiesCompleted >= 0 && data.storiesCompleted <= 10000)) &&
+        (!('radioCompleted' in data) || (data.radioCompleted is int && data.radioCompleted >= 0 && data.radioCompleted <= 10000)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVocabWord(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.englishWord is string && data.englishWord.size() >= 1 && data.englishWord.size() <= 100 &&
+        data.arabicMeaning is string && data.arabicMeaning.size() >= 1 && data.arabicMeaning.size() <= 200 &&
+        isValidOptStr(data, 'additionalMeaning', 200) &&
+        isValidOptStr(data, 'exampleSentence', 400) &&
+        isValidOptStr(data, 'pronunciationHint', 120) &&
+        isValidOptStr(data, 'sourceFileId', 128) &&
+        isValidOptStr(data, 'sourceFileName', 200) &&
+        data.stageNumber is int && data.stageNumber >= 1 && data.stageNumber <= 500 &&
+        (!('starterSample' in data) || data.starterSample is bool) &&
+        (!('correctCount' in data) || (data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 100000)) &&
+        (!('incorrectCount' in data) || (data.incorrectCount is int && data.incorrectCount >= 0 && data.incorrectCount <= 100000)) &&
+        data.masteryLevel in ['NEW', 'LEARNING', 'NEEDS_REVISION', 'MASTERED'] &&
+        (!('nextReviewAtMs' in data) || (data.nextReviewAtMs is int && data.nextReviewAtMs >= 0)) &&
+        (!('lastReviewedAtMs' in data) || (data.lastReviewedAtMs is int && data.lastReviewedAtMs >= 0)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidUploadRecord(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200 &&
+        isValidOptStr(data, 'mimeType', 120) &&
+        data.status in ['UPLOADING', 'PROCESSING', 'REVIEW_REQUIRED', 'COMPLETED', 'FAILED'] &&
+        data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 5000 &&
+        isValidOptStr(data, 'errorMessage', 500) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidJourneyStage(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.stageNumber is int && data.stageNumber >= 1 && data.stageNumber <= 500 &&
+        data.titleAr is string && data.titleAr.size() >= 1 && data.titleAr.size() <= 120 &&
+        data.worldKey in ['FOREST', 'ISLAND', 'CITY', 'CASTLE', 'SPEAKING'] &&
+        (!('wordIds' in data) || (data.wordIds is list && data.wordIds.size() <= 50 && (data.wordIds.size() == 0 || data.wordIds[0] is string))) &&
+        (!('completedLessons' in data) || (data.completedLessons is list && data.completedLessons.size() <= 20 && (data.completedLessons.size() == 0 || data.completedLessons[0] is int))) &&
+        data.assessmentPassed is bool &&
+        (!('assessmentScore' in data) || (data.assessmentScore is int && data.assessmentScore >= 0 && data.assessmentScore <= 100)) &&
+        data.unlocked is bool &&
+        (!('rewardClaimed' in data) || data.rewardClaimed is bool) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidXpEvent(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.amount is int && data.amount >= 0 && data.amount <= 2000 &&
+        (!('coinsAmount' in data) || (data.coinsAmount is int && data.coinsAmount >= 0 && data.coinsAmount <= 2000)) &&
+        data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 200 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidAchievement(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.titleAr is string && data.titleAr.size() >= 1 && data.titleAr.size() <= 100 &&
+        isValidOptStr(data, 'descriptionAr', 300) &&
+        data.iconKey is string && data.iconKey.size() >= 1 && data.iconKey.size() <= 60 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidTeacherMessage(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.sender in ['USER', 'AI'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 6000 &&
+        isValidOptStr(data, 'englishSnippet', 1000) &&
+        isValidOptStr(data, 'challengeTag', 80) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidChestClaim(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.chestType is string && data.chestType.size() >= 1 && data.chestType.size() <= 80 &&
+        data.coinsAwarded is int && data.coinsAwarded >= 0 && data.coinsAwarded <= 5000 &&
+        data.xpAwarded is int && data.xpAwarded >= 0 && data.xpAwarded <= 5000 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidSupportTicket(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 100 &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 120 &&
+        data.message is string && data.message.size() >= 4 && data.message.size() <= 2000 &&
+        data.status in ['OPEN', 'REPLIED', 'RESOLVED'] &&
+        isValidOptStr(data, 'adminReply', 2000) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCurriculum(data) {
+      return data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        isValidOptStr(data, 'description', 500) &&
+        data.published is bool &&
+        data.wordsCount is int && data.wordsCount >= 0 && data.wordsCount <= 5000 &&
+        data.createdBy is string && data.createdBy.size() <= 128 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCurriculumWord(data) {
+      return data.englishWord is string && data.englishWord.size() >= 1 && data.englishWord.size() <= 100 &&
+        data.arabicMeaning is string && data.arabicMeaning.size() >= 1 && data.arabicMeaning.size() <= 200 &&
+        isValidOptStr(data, 'additionalMeaning', 200) &&
+        isValidOptStr(data, 'exampleSentence', 400) &&
+        isValidOptStr(data, 'pronunciationHint', 120) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    // --- Admin Registry (read own or admin; client writes strictly denied) ---
+    match /admins/{adminUid} {
+      allow get: if isOwner(adminUid) || isAdmin();
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    // --- User Profile & Private Subcollections ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        incoming().userId == userId &&
+        incoming().keys().hasAll(['userId', 'displayName', 'xp', 'level', 'coins', 'streak', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly([
+          'userId', 'displayName', 'email', 'avatarIndex', 'xp', 'level', 'coins',
+          'streak', 'longestStreak', 'lastActiveDate', 'streakFreezes',
+          'voiceAccent', 'voiceSpeed', 'voiceName',
+          'equippedHair', 'equippedOutfit', 'equippedAccessory', 'equippedAura',
+          'unlockedItems', 'detectiveSolved', 'storiesCompleted', 'radioCompleted',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming());
+
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        isValidUserProfile(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'avatarIndex', 'xp', 'level', 'coins',
+          'streak', 'longestStreak', 'lastActiveDate', 'streakFreezes',
+          'voiceAccent', 'voiceSpeed', 'voiceName',
+          'equippedHair', 'equippedOutfit', 'equippedAccessory', 'equippedAura',
+          'unlockedItems', 'detectiveSolved', 'storiesCompleted', 'radioCompleted',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      match /vocab/{wordId} {
+        allow get: if isValidId(wordId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(wordId) && isOwner(userId) &&
+          incoming().userId == userId &&
+          incoming().keys().hasAll(['userId', 'englishWord', 'arabicMeaning', 'stageNumber', 'masteryLevel', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'englishWord', 'arabicMeaning', 'additionalMeaning',
+            'exampleSentence', 'pronunciationHint', 'sourceFileId', 'sourceFileName',
+            'stageNumber', 'starterSample', 'correctCount', 'incorrectCount',
+            'masteryLevel', 'nextReviewAtMs', 'lastReviewedAtMs', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidVocabWord(incoming());
+        allow update: if isValidId(wordId) && isOwner(userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidVocabWord(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'englishWord', 'arabicMeaning', 'additionalMeaning', 'exampleSentence',
+            'pronunciationHint', 'stageNumber', 'correctCount', 'incorrectCount',
+            'masteryLevel', 'nextReviewAtMs', 'lastReviewedAtMs', 'updatedAt'
+          ]);
+        allow delete: if isValidId(wordId) && isOwner(userId);
+      }
+
+      match /uploads/{uploadId} {
+        allow get: if isValidId(uploadId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(uploadId) && isOwner(userId) &&
+          incoming().userId == userId &&
+          incoming().keys().hasAll(['userId', 'fileName', 'status', 'wordCount', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'fileName', 'mimeType', 'status', 'wordCount', 'errorMessage', 'createdAt', 'updatedAt']) &&
+          isValidUploadRecord(incoming());
+        allow update: if isValidId(uploadId) && isOwner(userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidUploadRecord(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'wordCount', 'errorMessage', 'updatedAt']);
+        allow delete: if isValidId(uploadId) && isOwner(userId);
+      }
+
+      match /stages/{stageId} {
+        allow get: if isValidId(stageId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(stageId) && isOwner(userId) &&
+          incoming().userId == userId &&
+          incoming().keys().hasAll(['userId', 'stageNumber', 'titleAr', 'worldKey', 'unlocked', 'assessmentPassed', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'stageNumber', 'titleAr', 'worldKey', 'wordIds',
+            'completedLessons', 'assessmentPassed', 'assessmentScore', 'unlocked',
+            'rewardClaimed', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidJourneyStage(incoming());
+        allow update: if isValidId(stageId) && isOwner(userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidJourneyStage(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'titleAr', 'worldKey', 'wordIds', 'completedLessons',
+            'assessmentPassed', 'assessmentScore', 'unlocked', 'rewardClaimed', 'updatedAt'
+          ]);
+        allow delete: if isValidId(stageId) && isOwner(userId);
+      }
+
+      match /xpEvents/{eventId} {
+        allow get: if isValidId(eventId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(eventId) && isOwner(userId) &&
+          incoming().userId == userId &&
+          incoming().keys().hasAll(['userId', 'amount', 'reason', 'category', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'amount', 'coinsAmount', 'reason', 'category', 'createdAt']) &&
+          isValidXpEvent(incoming());
+        allow update, delete: if false;
+      }
+
+      match /achievements/{achievementId} {
+        allow get: if isValidId(achievementId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(achievementId) && isOwner(userId) &&
+          incoming().userId == userId &&
+          incoming().keys().hasAll(['userId', 'titleAr', 'iconKey', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'titleAr', 'descriptionAr', 'iconKey', 'createdAt']) &&
+          isValidAchievement(incoming());
+        allow update, delete: if false;
+      }
+
+      match /teacherMessages/{messageId} {
+        allow get: if isValidId(messageId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(messageId) && isOwner(userId) &&
+          incoming().userId == userId &&
+          incoming().keys().hasAll(['userId', 'sender', 'text', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'sender', 'text', 'englishSnippet', 'challengeTag', 'createdAt']) &&
+          isValidTeacherMessage(incoming());
+        allow update: if false;
+        allow delete: if isValidId(messageId) && isOwner(userId);
+      }
+
+      match /chestClaims/{chestId} {
+        allow get: if isValidId(chestId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(chestId) && isOwner(userId) &&
+          incoming().userId == userId &&
+          incoming().keys().hasAll(['userId', 'chestType', 'coinsAwarded', 'xpAwarded', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'chestType', 'coinsAwarded', 'xpAwarded', 'createdAt']) &&
+          isValidChestClaim(incoming());
+        allow update, delete: if false;
+      }
+    }
+
+    // --- Support Tickets (private to student owner and verified admins) ---
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(ticketId) &&
+        isSignedIn() &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'OPEN' &&
+        incoming().keys().hasAll(['userId', 'studentName', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'studentName', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        isValidSupportTicket(incoming());
+
+      allow update: if isValidId(ticketId) &&
+        isSignedIn() &&
+        isValidSupportTicket(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminReply', 'updatedAt']);
+
+      allow delete: if isValidId(ticketId) && isAdmin();
+    }
+
+    // --- Official Published Curricula (Admin-managed) ---
+    match /curricula/{curriculumId} {
+      allow get: if isValidId(curriculumId) && isSignedIn() && (existing().published == true || isAdmin());
+      allow list: if isSignedIn() && (resource.data.published == true || isAdmin());
+
+      allow create: if isValidId(curriculumId) &&
+        isAdmin() &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().keys().hasAll(['title', 'published', 'wordsCount', 'createdBy', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['title', 'description', 'published', 'wordsCount', 'createdBy', 'createdAt', 'updatedAt']) &&
+        isValidCurriculum(incoming());
+
+      allow update: if isValidId(curriculumId) &&
+        isAdmin() &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        isValidCurriculum(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'published', 'wordsCount', 'updatedAt']);
+
+      allow delete: if isValidId(curriculumId) && isAdmin();
+
+      match /words/{wordId} {
+        allow get: if isValidId(wordId) && isSignedIn();
+        allow list: if isSignedIn();
+        allow create: if isValidId(wordId) && isAdmin() &&
+          incoming().keys().hasAll(['englishWord', 'arabicMeaning', 'createdAt']) &&
+          incoming().keys().hasOnly(['englishWord', 'arabicMeaning', 'additionalMeaning', 'exampleSentence', 'pronunciationHint', 'createdAt']) &&
+          isValidCurriculumWord(incoming());
+        allow update: if isValidId(wordId) && isAdmin() &&
+          incoming().createdAt == existing().createdAt &&
+          isValidCurriculumWord(incoming());
+        allow delete: if isValidId(wordId) && isAdmin();
+      }
+    }
+  }
+}

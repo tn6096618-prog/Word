@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account profile, XP progression, character cosmetics, and voice preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarIndex": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "streakFreezes": { "type": "integer" },
+        "voiceAccent": { "type": "string", "enum": ["en-US", "en-GB"] },
+        "voiceSpeed": { "type": "number" },
+        "voiceName": { "type": "string" },
+        "equippedHair": { "type": "string" },
+        "equippedOutfit": { "type": "string" },
+        "equippedAccessory": { "type": "string" },
+        "equippedAura": { "type": "string" },
+        "unlockedItems": { "type": "array" },
+        "detectiveSolved": { "type": "integer" },
+        "storiesCompleted": { "type": "integer" },
+        "radioCompleted": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "xp", "level", "coins", "streak", "createdAt", "updatedAt"]
+    },
+    "VocabWord": {
+      "title": "VocabWord",
+      "description": "Student curriculum vocabulary item with spaced-repetition mastery tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "englishWord": { "type": "string" },
+        "arabicMeaning": { "type": "string" },
+        "additionalMeaning": { "type": "string" },
+        "exampleSentence": { "type": "string" },
+        "pronunciationHint": { "type": "string" },
+        "sourceFileId": { "type": "string" },
+        "sourceFileName": { "type": "string" },
+        "stageNumber": { "type": "integer" },
+        "starterSample": { "type": "boolean" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "masteryLevel": { "type": "string", "enum": ["NEW", "LEARNING", "NEEDS_REVISION", "MASTERED"] },
+        "nextReviewAtMs": { "type": "integer" },
+        "lastReviewedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "englishWord", "arabicMeaning", "stageNumber", "masteryLevel", "createdAt", "updatedAt"]
+    },
+    "UploadRecord": {
+      "title": "UploadRecord",
+      "description": "Metadata and processing state for uploaded vocabulary files.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "status": { "type": "string", "enum": ["UPLOADING", "PROCESSING", "REVIEW_REQUIRED", "COMPLETED", "FAILED"] },
+        "wordCount": { "type": "integer" },
+        "errorMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fileName", "status", "wordCount", "createdAt", "updatedAt"]
+    },
+    "JourneyStage": {
+      "title": "JourneyStage",
+      "description": "Sequential learning stage with mandatory lesson locking and final assessment gating.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "stageNumber": { "type": "integer" },
+        "titleAr": { "type": "string" },
+        "worldKey": { "type": "string", "enum": ["FOREST", "ISLAND", "CITY", "CASTLE", "SPEAKING"] },
+        "wordIds": { "type": "array" },
+        "completedLessons": { "type": "array" },
+        "assessmentPassed": { "type": "boolean" },
+        "assessmentScore": { "type": "integer" },
+        "unlocked": { "type": "boolean" },
+        "rewardClaimed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "stageNumber", "titleAr", "worldKey", "unlocked", "assessmentPassed", "createdAt", "updatedAt"]
+    },
+    "XpEvent": {
+      "title": "XpEvent",
+      "description": "Immutable XP transaction ledger preventing duplicate reward claims.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "integer" },
+        "coinsAmount": { "type": "integer" },
+        "reason": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "reason", "category", "createdAt"]
+    },
+    "AchievementRecord": {
+      "title": "AchievementRecord",
+      "description": "Earned badge or secret achievement for the student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "titleAr", "iconKey", "createdAt"]
+    },
+    "TeacherMessage": {
+      "title": "TeacherMessage",
+      "description": "Conversation messages between student and the AI personal teacher.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["USER", "AI"] },
+        "text": { "type": "string" },
+        "englishSnippet": { "type": "string" },
+        "challengeTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sender", "text", "createdAt"]
+    },
+    "ChestClaim": {
+      "title": "ChestClaim",
+      "description": "Record of claimed treasure chest milestone rewards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "chestType": { "type": "string" },
+        "coinsAwarded": { "type": "integer" },
+        "xpAwarded": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chestType", "coinsAwarded", "xpAwarded", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Private support ticket accessible only to the owning student and verified admins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REPLIED", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Curriculum": {
+      "title": "Curriculum",
+      "description": "Admin-managed official curriculum collection.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "published": { "type": "boolean" },
+        "wordsCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "published", "wordsCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CurriculumWord": {
+      "title": "CurriculumWord",
+      "description": "Vocabulary word belonging to an official curriculum collection.",
+      "type": "object",
+      "properties": {
+        "englishWord": { "type": "string" },
+        "arabicMeaning": { "type": "string" },
+        "additionalMeaning": { "type": "string" },
+        "exampleSentence": { "type": "string" },
+        "pronunciationHint": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["englishWord", "arabicMeaning", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Student profile and progression state" },
+    "/users/{userId}/vocab/{wordId}": { "schema": { "$ref": "#/entities/VocabWord" }, "description": "Student vocabulary entries" },
+    "/users/{userId}/uploads/{uploadId}": { "schema": { "$ref": "#/entities/UploadRecord" }, "description": "Student uploaded file records" },
+    "/users/{userId}/stages/{stageId}": { "schema": { "$ref": "#/entities/JourneyStage" }, "description": "Student adventure journey stages" },
+    "/users/{userId}/xpEvents/{eventId}": { "schema": { "$ref": "#/entities/XpEvent" }, "description": "Student XP award ledger" },
+    "/users/{userId}/achievements/{achievementId}": { "schema": { "$ref": "#/entities/AchievementRecord" }, "description": "Student unlocked badges" },
+    "/users/{userId}/teacherMessages/{messageId}": { "schema": { "$ref": "#/entities/TeacherMessage" }, "description": "Student AI teacher chat history" },
+    "/users/{userId}/chestClaims/{chestId}": { "schema": { "$ref": "#/entities/ChestClaim" }, "description": "Student claimed treasure chests" },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Student support requests" },
+    "/curricula/{curriculumId}": { "schema": { "$ref": "#/entities/Curriculum" }, "description": "Official admin curricula" },
+    "/curricula/{curriculumId}/words/{wordId}": { "schema": { "$ref": "#/entities/CurriculumWord" }, "description": "Words inside official curricula" }
+  }
+}

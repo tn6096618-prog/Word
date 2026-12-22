@@ -1,0 +1,1455 @@
+WORD JOURNEY
+
+COMPLETE MASTER APP CREATION PROMPT
+
+Build a Brand-New Application From Scratch
+
+---
+
+1. PROJECT OVERVIEW
+
+Create a complete, modern, interactive English vocabulary learning application called:
+
+WORD JOURNEY
+
+Word Journey is an educational adventure application designed to help students learn, memorize, understand, pronounce, and use English curriculum vocabulary through an engaging game-like experience.
+
+The application must combine:
+
+- English vocabulary learning.
+- Listening and pronunciation.
+- Reading and comprehension.
+- Writing and sentence construction.
+- Interactive exercises.
+- AI-powered personal teaching.
+- Gamification and rewards.
+- Adventure maps and progressive stages.
+- Smart revision and memory tracking.
+- Interactive stories and missions.
+
+The goal is to make learning English feel like progressing through an adventure rather than memorizing traditional vocabulary lists.
+
+Core Learning Philosophy:
+
+LEARN → PLAY → EARN → EVOLVE → EXPLORE → MASTER ENGLISH.
+
+Important:
+Build this application as a completely new project from scratch.
+
+Do not assume that an existing application, database, user accounts, or previous backend exists.
+
+Create all required components, authentication systems, database structures, interfaces, and application logic from the beginning.
+
+---
+
+2. LANGUAGE AND APPLICATION IDENTITY
+
+The application must have a bilingual learning experience:
+
+- Main interface: Arabic.
+- Interface direction: RTL.
+- Learning content: English.
+- Vocabulary meanings and explanations: Arabic.
+- English pronunciation: Natural English voices.
+
+The application must be easy to understand for Arabic-speaking students.
+
+Use simple, natural Arabic instructions.
+
+Avoid complicated technical terminology in the student interface.
+
+Application name:
+
+WORD JOURNEY
+
+The application must have its own recognizable identity and must not look like a generic educational dashboard.
+
+---
+
+3. VISUAL IDENTITY AND DESIGN
+
+Create a premium cinematic adventure design.
+
+Main visual identity
+
+- Main background: Deep charcoal and black.
+- Primary accent: Gold and yellow.
+- Secondary colors: Carefully selected according to each adventure world.
+- Text: Clear, readable, and comfortable.
+- Buttons: Consistent, modern, and easy to recognize.
+- Cards: Organized with sufficient spacing.
+- Icons: Clear and visually consistent.
+
+Design atmosphere
+
+The application should feel like a combination of:
+
+- A modern learning platform.
+- An adventure game.
+- A premium interactive experience.
+
+Use beautiful but lightweight animations.
+
+Avoid excessive visual effects that make the application slow.
+
+Welcome Screen
+
+Create an attractive opening screen containing:
+
+- Word Journey logo.
+- Short welcoming message.
+- Start Journey button.
+- Login button.
+- Create Account button.
+
+The first impression should communicate that the student is entering an educational adventure.
+
+---
+
+4. USER EXPERIENCE AND INTERFACE ORGANIZATION
+
+This is a critical requirement.
+
+The application must contain many features, but the interface must remain simple, clear, and well organized.
+
+Do not display every feature on one screen.
+
+Interface organization
+
+- Divide features into clear sections.
+- Group similar functions together.
+- Use consistent icons and labels.
+- Avoid unnecessary buttons.
+- Avoid crowded screens.
+- Make the next action obvious.
+- Use clear headings and short instructions.
+
+Main Navigation
+
+Create a clear navigation bar containing five main sections:
+
+1. Home
+2. Journey
+3. AI Teacher
+4. My Vocabulary
+5. Profile
+
+Each section must have a clear purpose.
+
+Do not place unrelated features randomly inside the navigation.
+
+Clear Learning Flow
+
+The student should always understand:
+
+- Where they are.
+- What they have completed.
+- What they are currently studying.
+- What comes next.
+- What is still locked.
+- What they need to do to continue.
+
+Lesson Screen
+
+Every lesson screen must clearly display:
+
+- Stage name.
+- Lesson name.
+- Current learning skill.
+- Short instructions.
+- Exercise or question.
+- Progress indicator.
+- Answer feedback.
+- Continue button.
+
+Progress Indicators
+
+Display understandable progress indicators such as:
+
+- Lesson 3 of 8.
+- Stage progress: 65%.
+- Words mastered.
+- Words requiring revision.
+- XP earned.
+
+Use clear status labels:
+
+- Completed.
+- In Progress.
+- Locked.
+- Needs Revision.
+
+Mobile-First Design
+
+The application must work properly on Android phones and tablets.
+
+Requirements:
+
+- Responsive layouts.
+- Large touch-friendly buttons.
+- No unnecessary horizontal scrolling.
+- Readable text.
+- Proper Arabic RTL layout.
+- Smooth navigation.
+- Lightweight animations.
+- Good performance on devices with limited resources.
+
+Optional features must remain clearly separated from mandatory learning activities.
+
+---
+
+5. USER ACCOUNTS AND AUTHENTICATION
+
+Create a complete account system.
+
+Students must sign in before accessing the learning experience.
+
+Support:
+
+- Email and password registration.
+- Email and password login.
+- Google sign-in.
+- Password reset.
+- Email verification.
+- Secure logout.
+- User profile management.
+
+Each student must have a personal account.
+
+Store individual student information separately.
+
+A student must never be able to access another student's private data.
+
+The application must securely associate all learning progress, uploaded vocabulary, test results, and personal settings with the correct account.
+
+---
+
+6. STUDENT PROFILE
+
+Create a personal student profile containing:
+
+- Profile picture or avatar.
+- Student display name.
+- Current level.
+- Total XP.
+- Total mastered words.
+- Completed stages.
+- Current streak.
+- Achievements.
+- Earned rewards.
+- Equipped character items.
+- Learning statistics.
+
+Allow students to customize their profiles.
+
+---
+
+7. VOCABULARY UPLOAD AND EXTRACTION SYSTEM
+
+One of the most important features is the ability to upload English curriculum vocabulary.
+
+Students must be able to provide their own vocabulary materials.
+
+Supported file formats
+
+Support, where technically possible:
+
+- PDF.
+- DOCX.
+- XLSX.
+- TXT.
+
+Also provide a manual vocabulary entry option.
+
+Vocabulary extraction
+
+The system must extract:
+
+- English word.
+- Arabic meaning.
+- Additional meaning when available.
+- Example sentence when available.
+- Pronunciation information when available.
+
+Recognize vocabulary organized inside tables.
+
+Support scanned PDFs using OCR when available.
+
+Data processing
+
+After uploading a file:
+
+1. Process the document.
+2. Extract the vocabulary.
+3. Identify English words and Arabic meanings.
+4. Detect duplicate words.
+5. Identify missing or unclear translations.
+6. Display the extracted results for review.
+7. Allow the student to edit incorrect entries.
+8. Save the approved vocabulary.
+
+Do not silently accept incorrect extraction.
+
+Do not claim that a file was successfully processed before its vocabulary has actually been extracted and saved.
+
+Display clear processing states:
+
+- Uploading.
+- Processing.
+- Review Required.
+- Completed.
+- Failed.
+
+Provide an option to retry failed processing.
+
+Keep the original uploaded file available to the student.
+
+Important rule
+
+The application must use the student's uploaded vocabulary as the source of learning content.
+
+Do not invent curriculum words or silently add unrelated vocabulary.
+
+If the system suggests additional vocabulary, clearly identify it as optional and separate from the uploaded curriculum.
+
+---
+
+8. AUTOMATIC JOURNEY GENERATION
+
+After the student uploads and approves vocabulary, automatically create a learning journey.
+
+The system should:
+
+- Organize vocabulary into appropriate groups.
+- Divide the vocabulary into stages.
+- Divide each stage into lessons.
+- Arrange words in a logical learning sequence.
+- Balance the number of words per lesson.
+- Avoid unnecessary repetition.
+- Preserve the original vocabulary and meanings.
+
+Each stage must have:
+
+- A name.
+- A visual identity.
+- A group of vocabulary words.
+- Required lessons.
+- A final assessment.
+- Rewards.
+- Completion status.
+
+The student should not need to manually organize every word.
+
+The application must generate a structured learning journey automatically.
+
+---
+
+9. PROGRESSIVE JOURNEY MAP AND LOCKING SYSTEM
+
+This is a mandatory core feature.
+
+The entire learning experience must be organized into one clear, game-like adventure map.
+
+Journey Map
+
+Display all stages in a sequential visual path.
+
+The map can use a vertical or winding layout inspired by adventure games.
+
+Each stage must display:
+
+- Stage number.
+- Stage name.
+- Stage icon.
+- Progress.
+- Completion status.
+- Lock status.
+
+Stage Locking
+
+All future stages must remain locked until the student successfully completes the previous stage.
+
+The student must not be able to skip stages.
+
+The student must not be able to manually unlock future stages.
+
+The next stage unlocks automatically only after:
+
+1. Completing all required lessons in the current stage.
+2. Completing the final assessment.
+3. Achieving the required passing result.
+
+Stage Status
+
+Use three clear states:
+
+Completed ✓
+
+- The stage has been successfully completed.
+- Show earned rewards.
+- Show completion information.
+
+Current Stage
+
+- The student can access this stage.
+- Highlight it with a clear golden visual effect.
+- Display Start or Continue.
+
+Locked 🔒
+
+- The stage is not yet available.
+- Display a lock icon.
+- Explain that the previous stage must be completed first.
+
+Lesson Locking
+
+Inside each stage, lessons must also follow a sequential order.
+
+- The first lesson is available.
+- The next lesson unlocks after completing the previous one.
+- Future lessons remain locked.
+- The final assessment unlocks only after all mandatory lessons are completed.
+
+Important Exceptions
+
+Vocabulary review and revision activities must remain accessible without unlocking future stages.
+
+Revision must never allow students to bypass the required learning sequence.
+
+Progress Feedback
+
+Show clear progress indicators such as:
+
+- 4 of 8 lessons completed.
+- 70% stage progress.
+- Final assessment locked.
+- Next stage unlocked.
+
+The student must always understand what they need to do next.
+
+---
+
+10. ADVENTURE WORLDS
+
+Create visually distinct learning worlds.
+
+Examples:
+
+- Vocabulary Forest.
+- Listening Island.
+- Reading City.
+- Writing Castle.
+- Speaking World.
+
+Each world should have its own:
+
+- Visual atmosphere.
+- Background.
+- Characters or decorative elements.
+- Colors.
+- Adventure identity.
+
+Important:
+
+These worlds are visual and storytelling environments.
+
+They must not replace the mandatory learning structure.
+
+Every learning stage must still contain all required learning skills.
+
+Do not separate essential skills into optional worlds that students can skip.
+
+---
+
+11. STUDENT CHARACTER AND CUSTOMIZATION
+
+Create a personal player character for every student.
+
+The student should feel that they are progressing through an adventure with their own character.
+
+Character customization
+
+Allow students to customize:
+
+- Appearance.
+- Hairstyles.
+- Clothing.
+- Accessories.
+- Colors.
+- Visual effects.
+- Other unlockable cosmetic items.
+
+Character progression
+
+The character should evolve as the student:
+
+- Earns XP.
+- Completes stages.
+- Wins challenges.
+- Unlocks achievements.
+- Reaches new levels.
+
+Character Profile
+
+Display:
+
+- Current character.
+- Level.
+- XP.
+- Equipped items.
+- Unlocked items.
+- Available customization options.
+
+Cosmetic items should be unlocked through learning rewards and virtual currency.
+
+---
+
+12. MANDATORY LESSON STRUCTURE
+
+Every learning stage must include all the following required learning activities.
+
+These activities are not optional.
+
+1. Vocabulary Learning
+
+Introduce the English words with:
+
+- English spelling.
+- Arabic meaning.
+- Natural pronunciation.
+- Example sentence.
+- Clear explanation when necessary.
+
+2. Listening
+
+The student listens to words and sentences.
+
+Include listening exercises that test recognition and comprehension.
+
+3. Reading
+
+Provide short texts and sentences using the stage vocabulary.
+
+Ask comprehension questions.
+
+4. Speaking and Pronunciation
+
+The student practices pronouncing words and sentences.
+
+Provide pronunciation feedback when supported by the technology.
+
+5. Writing
+
+Ask students to write English words and sentences.
+
+Evaluate spelling and sentence accuracy.
+
+6. English-Arabic Matching
+
+Create a matching activity with two columns.
+
+One column contains English words.
+
+The other contains Arabic meanings.
+
+The student must match the correct pairs.
+
+7. Sentence Building
+
+Ask the student to arrange words into correct English sentences.
+
+8. Find the Mistake
+
+Show sentences containing mistakes.
+
+Ask the student to identify and correct them.
+
+9. Memory Challenge
+
+Test whether the student remembers previously learned words.
+
+10. Interactive Exercises
+
+Use different exercise formats to prevent repetitive learning.
+
+11. AI Teacher Conversation
+
+Include an interactive conversation using the current stage vocabulary.
+
+12. Final Stage Assessment
+
+At the end of the stage, provide a comprehensive assessment covering the required skills.
+
+Completion Rules
+
+The student must complete all mandatory lessons before accessing the final assessment.
+
+The student must pass the final assessment before unlocking the next stage.
+
+If the student fails:
+
+- Identify weak areas.
+- Provide targeted revision.
+- Offer additional practice.
+- Allow another assessment attempt.
+
+Do not allow the student to bypass unfinished lessons.
+
+---
+
+13. VARIED INTERACTIVE EXERCISES
+
+Create a diverse exercise system.
+
+Include:
+
+- Multiple choice.
+- True or false.
+- Word matching.
+- Fill in the blanks.
+- Missing letters.
+- Spelling challenges.
+- Listening recognition.
+- Sentence arrangement.
+- Translation.
+- Word identification.
+- Correct the sentence.
+- Meaning recognition.
+- Picture-based vocabulary when appropriate.
+- Short reading comprehension.
+
+The system should select exercises based on the learning objective.
+
+Do not use random questions that have no relationship to the current vocabulary.
+
+Exercise Quality
+
+Questions must be educationally meaningful.
+
+Avoid repetitive, trivial, or misleading questions.
+
+Provide immediate feedback.
+
+Explain mistakes briefly in Arabic.
+
+---
+
+14. NATURAL AI VOICE TEACHER
+
+Create a high-quality voice system.
+
+Natural pronunciation is a major priority.
+
+Voice Quality
+
+Use natural, human-like English voices.
+
+The voice must not sound obviously robotic.
+
+Support:
+
+- American English.
+- British English.
+- Male voices.
+- Female voices.
+
+Set a natural American English voice as the default, with British English available as an alternative.
+
+Allow the student to:
+
+- Preview voices.
+- Select a preferred voice.
+- Change voice settings.
+- Adjust speaking speed.
+- Replay pronunciation.
+- Listen to individual words.
+- Listen to complete sentences.
+
+Maintain consistent pronunciation quality throughout the application.
+
+Important
+
+Use a real high-quality voice service where available.
+
+Do not claim to provide natural AI voice generation if the implementation only uses poor-quality robotic text-to-speech.
+
+Clearly explain any external service requirements, API limitations, or subscription costs.
+
+---
+
+15. SPEECH RECOGNITION AND PRONUNCIATION ANALYSIS
+
+Create a pronunciation practice system.
+
+The student should be able to speak English words and sentences.
+
+Analyze the student's pronunciation using actual audio analysis where technically supported.
+
+The system should evaluate:
+
+- Word recognition.
+- Pronunciation accuracy.
+- Missing or incorrect sounds.
+- Overall pronunciation quality.
+
+Use phoneme-level analysis or an equivalent pronunciation assessment technology when available.
+
+Provide useful feedback.
+
+Examples:
+
+- Good pronunciation.
+- Try the word again.
+- Pay attention to this sound.
+- Listen to the correct pronunciation.
+
+Do not pretend that ordinary speech-to-text recognition is a complete pronunciation assessment system.
+
+Do not generate fake pronunciation scores.
+
+If detailed pronunciation analysis requires an external service, explain the requirement clearly.
+
+---
+
+16. AI PERSONAL TEACHER
+
+Create an intelligent English learning assistant.
+
+The AI teacher must help the student understand and use the vocabulary.
+
+Teacher capabilities
+
+- Explain word meanings.
+- Explain differences between similar words.
+- Create example sentences.
+- Ask questions.
+- Conduct English conversations.
+- Correct mistakes.
+- Provide Arabic explanations.
+- Identify weak vocabulary.
+- Recommend revision.
+- Adapt question difficulty.
+
+Personalized Learning
+
+The teacher should understand:
+
+- The student's current stage.
+- Previously learned vocabulary.
+- Difficult words.
+- Repeated mistakes.
+- Learning progress.
+
+The teacher must use the student's actual learning data.
+
+Proactive Teacher Challenges
+
+This is an important feature.
+
+The AI teacher should sometimes initiate challenges instead of waiting for the student.
+
+Examples:
+
+- Ask the student to use three previously learned words in one sentence.
+- Start a short conversation using vocabulary from earlier stages.
+- Ask a surprise question using words the student has struggled with.
+- Challenge the student to explain a word in English.
+- Ask the student to use a previous word in a new context.
+
+The teacher should choose suitable moments so that these challenges are helpful rather than disruptive.
+
+---
+
+17. INTERACTIVE STORY MODE
+
+Create an adventure-based storytelling system.
+
+The student becomes the main character in short interactive English stories.
+
+Story features
+
+- Short English stories.
+- Arabic explanations when needed.
+- Vocabulary from completed and current stages.
+- Interactive decisions.
+- Questions about story events.
+- Different possible outcomes.
+
+The student must understand the English content to make appropriate decisions.
+
+Stories should gradually become more challenging.
+
+Use the student's actual vocabulary.
+
+Do not introduce large amounts of unrelated vocabulary without explanation.
+
+---
+
+18. DETECTIVE MISSIONS
+
+Create a special Detective Mission mode.
+
+The student becomes a detective solving English-language mysteries.
+
+Mission structure
+
+- Introduce a mystery.
+- Present written clues.
+- Provide audio clues.
+- Ask the student to identify important information.
+- Require vocabulary understanding.
+- Ask the student to choose the correct explanation.
+- Reveal the solution after completing the mission.
+
+Increase difficulty gradually.
+
+Use vocabulary the student has already learned whenever possible.
+
+Detective Missions should be optional bonus activities and must not replace mandatory lessons.
+
+---
+
+19. WORD JOURNEY RADIO
+
+Create an audio learning section called:
+
+WORD JOURNEY RADIO
+
+The student can listen to short English audio content using vocabulary from their learning journey.
+
+Include:
+
+- Short audio episodes.
+- Vocabulary-based conversations.
+- Mini stories.
+- Listening challenges.
+- Comprehension questions.
+- Replay controls.
+- Adjustable playback speed.
+
+Organize episodes by stage and difficulty.
+
+The purpose is to help students become familiar with English pronunciation and understand words in natural contexts.
+
+---
+
+20. ANTI-BOREDOM SYSTEM
+
+Prevent the learning experience from becoming repetitive.
+
+The application should intelligently vary exercise formats.
+
+For example:
+
+- After a matching exercise, use a listening challenge.
+- After a spelling exercise, use sentence construction.
+- After several lessons, introduce a short story.
+- Occasionally introduce a surprise vocabulary challenge.
+- Use different question formats for revision.
+
+The system must maintain educational value.
+
+Do not add random activities merely to increase screen time.
+
+The goal is meaningful engagement.
+
+---
+
+21. SMART REVIEW AND SPACED REPETITION
+
+Create an intelligent revision system.
+
+The application must track how well the student remembers each word.
+
+Word Tracking
+
+Track:
+
+- Newly learned words.
+- Correct answers.
+- Incorrect answers.
+- Repeated mistakes.
+- Mastered words.
+- Words requiring revision.
+
+Forgetting Detection
+
+Test older vocabulary after different intervals.
+
+If the student struggles with a previously mastered word, return it to the revision system.
+
+Use different exercise types to reinforce forgotten vocabulary.
+
+Smart Revision
+
+Prioritize:
+
+- Frequently forgotten words.
+- Words answered incorrectly.
+- Difficult vocabulary.
+- Words not reviewed recently.
+
+Use spaced repetition to schedule revision.
+
+The system must adapt to actual student performance.
+
+Review Section
+
+Create a dedicated My Vocabulary section.
+
+Allow students to view:
+
+- All uploaded words.
+- Learned words.
+- Mastered words.
+- Difficult words.
+- Words needing revision.
+- Word meanings.
+- Example sentences.
+- Pronunciation.
+
+Allow manual revision without changing the locked stage progression.
+
+---
+
+22. XP, POINTS, LEVELS AND VIRTUAL CURRENCY
+
+Create a reward system that encourages consistent learning.
+
+XP
+
+Award XP for meaningful learning activities, such as:
+
+- Completing lessons.
+- Correct answers.
+- Passing assessments.
+- Completing challenges.
+- Improving pronunciation.
+- Completing revision sessions.
+
+Levels
+
+Students should progress through levels based on earned XP.
+
+Display:
+
+- Current level.
+- Current XP.
+- XP required for the next level.
+- Progress bar.
+
+Virtual Currency
+
+Create a virtual currency that students earn through learning.
+
+They can use it to unlock:
+
+- Character clothing.
+- Accessories.
+- Hairstyles.
+- Cosmetic effects.
+- Decorations.
+- Other visual customization items.
+
+The virtual currency must not replace actual learning requirements.
+
+Do not make essential lessons inaccessible because a student lacks virtual currency.
+
+---
+
+23. ACHIEVEMENTS AND BADGES
+
+Create an achievement system.
+
+Examples:
+
+- First Lesson.
+- First Stage Completed.
+- Vocabulary Master.
+- Listening Expert.
+- Pronunciation Progress.
+- Perfect Assessment.
+- Revision Champion.
+- Consistent Learner.
+- Detective Expert.
+
+Include:
+
+- Achievements.
+- Badges.
+- Secret achievements.
+- Special titles.
+
+Display earned achievements in the student's profile.
+
+Make achievements meaningful and connected to real learning progress.
+
+---
+
+24. DAILY STREAKS AND TREASURE CHESTS
+
+Create a daily learning streak system.
+
+Track consecutive days of meaningful learning activity.
+
+Include milestones such as:
+
+- 3 days.
+- 7 days.
+- 14 days.
+- 30 days.
+
+Reward students with XP, virtual currency, or cosmetic items.
+
+Treasure Chests
+
+Create reward chests that students can unlock through learning achievements and milestones.
+
+The rewards should be clearly displayed.
+
+Avoid unfair or overly punishing streak systems.
+
+Provide a reasonable recovery mechanism where possible.
+
+The goal is to encourage consistency, not create stress.
+
+---
+
+25. PERSONAL VIRTUAL WORLD
+
+Create a personal virtual environment for every student.
+
+The environment should develop as the student progresses.
+
+For example:
+
+- New decorations become available.
+- New areas unlock.
+- The character's environment improves.
+- Special achievements add visual elements.
+- Completed stages affect the world.
+
+The virtual world should reflect actual educational progress.
+
+Keep it visually attractive but lightweight.
+
+---
+
+26. SIDE QUESTS AND DAILY ADVENTURES
+
+Add optional bonus activities.
+
+Examples:
+
+- Daily vocabulary challenge.
+- Surprise listening mission.
+- Use three words in a sentence.
+- Quick memory test.
+- Mini detective challenge.
+- Short conversation with the AI teacher.
+
+These activities provide additional XP and rewards.
+
+Important:
+
+Side quests must remain optional.
+
+They must not replace mandatory lessons or unlock future stages without satisfying the required completion rules.
+
+---
+
+27. STUDENT DASHBOARD AND STATISTICS
+
+Create a clear student dashboard.
+
+Display:
+
+- Current journey stage.
+- Continue learning button.
+- Daily progress.
+- Total XP.
+- Current level.
+- Mastered vocabulary.
+- Difficult words.
+- Completed stages.
+- Current streak.
+- Recent achievements.
+- Upcoming revision activities.
+
+Provide useful statistics without overwhelming the student.
+
+Use clear charts and simple visual indicators.
+
+---
+
+28. ADMIN PANEL
+
+Create a secure administration area.
+
+The administrator must have the ability to manage educational content.
+
+Admin Features
+
+- Add learning materials.
+- Add vocabulary manually.
+- Upload vocabulary files.
+- Edit vocabulary.
+- Delete incorrect vocabulary.
+- Organize subjects or learning collections if needed.
+- Create or manage stages.
+- Manage lessons.
+- Review uploaded materials.
+- Publish learning content.
+- View application statistics.
+
+Material Management
+
+Include fields such as:
+
+- Material name.
+- Optional description.
+- Vocabulary content.
+- Publication status.
+
+Provide a clear option to publish material for students.
+
+Permissions
+
+Only authorized administrators can access administration functions.
+
+Regular students must never be able to access administrative controls.
+
+---
+
+29. SUPPORT SYSTEM
+
+Create a simple in-app support system.
+
+Students should be able to:
+
+- Send a support message.
+- Describe a problem.
+- Receive a response.
+- View previous support messages.
+- Follow the status of their requests.
+
+Administrators should be able to:
+
+- View support requests.
+- Reply to students.
+- Manage request status.
+
+Keep support conversations private to the relevant student and authorized administrators.
+
+---
+
+30. DATABASE AND BACKEND ARCHITECTURE
+
+Build a reliable backend and database from scratch.
+
+Use a suitable backend architecture.
+
+If using Firebase, implement:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Secure user-specific data.
+- Storage for uploaded files.
+- Appropriate security rules.
+
+Suggested Data Structure
+
+Create separate collections or equivalent database structures for:
+
+- Users.
+- User Profiles.
+- Uploaded Files.
+- Vocabulary.
+- Learning Journeys.
+- Stages.
+- Lessons.
+- Exercises.
+- Test Results.
+- Learning Progress.
+- Word Mastery.
+- Revision Schedules.
+- XP Transactions.
+- Virtual Currency.
+- Achievements.
+- Badges.
+- Character Items.
+- Equipped Items.
+- Daily Streaks.
+- Rewards.
+- AI Teacher Conversations.
+- Support Messages.
+- Application Settings.
+
+Data Integrity
+
+Ensure that:
+
+- Each student sees only their own private learning data.
+- Student progress is saved correctly.
+- Completed lessons remain completed after logout.
+- Uploaded vocabulary remains associated with its owner.
+- Test results are stored correctly.
+- XP and rewards are calculated consistently.
+- Duplicate transactions are prevented.
+- Progress is not accidentally reset.
+
+Security
+
+Implement proper authentication and authorization.
+
+Never rely only on hiding buttons in the interface.
+
+Enforce permissions on the backend.
+
+Protect private student information.
+
+---
+
+31. PERFORMANCE AND RELIABILITY
+
+The application must be optimized for mobile devices.
+
+Prioritize:
+
+- Fast loading.
+- Lightweight interfaces.
+- Efficient database queries.
+- Compressed images and assets.
+- Smooth navigation.
+- Reliable file uploads.
+- Proper error handling.
+- Stable authentication.
+- Reliable progress saving.
+
+Avoid unnecessary animations and heavy visual elements.
+
+The application should remain usable on devices with limited processing power and memory.
+
+Error Handling
+
+Provide clear messages when:
+
+- Login fails.
+- File upload fails.
+- Vocabulary extraction fails.
+- Internet connection is interrupted.
+- A lesson cannot load.
+- Progress cannot be saved.
+- An AI service is unavailable.
+
+Do not show confusing technical errors to students.
+
+---
+
+32. REAL IMPLEMENTATION AND AI SERVICE REQUIREMENTS
+
+All features must be implemented as real working features.
+
+Do not create buttons that do nothing.
+
+Do not display fake statistics.
+
+Do not generate imaginary test results.
+
+Do not pretend that an AI service is connected when it is not.
+
+For every feature that requires an external API, AI model, voice service, or paid subscription:
+
+- Explain the required service.
+- Identify the required configuration.
+- Explain whether an API key is needed.
+- Clearly state whether additional costs may apply.
+- Provide a suitable fallback when possible.
+
+If a feature cannot be implemented with the available tools, clearly identify the limitation instead of presenting it as completed.
+
+Prioritize a working application over a beautiful interface containing nonfunctional features.
+
+---
+
+33. DEVELOPMENT PLAN
+
+Build the application in organized development phases.
+
+Phase 1: Core Foundation
+
+- Project setup.
+- Application structure.
+- Arabic RTL interface.
+- Visual identity.
+- User authentication.
+- Student profiles.
+- Database setup.
+- Security rules.
+
+Phase 2: Vocabulary Management
+
+- File uploads.
+- Vocabulary extraction.
+- OCR where supported.
+- Manual vocabulary entry.
+- Vocabulary editing.
+- Duplicate detection.
+- Data saving.
+
+Phase 3: Learning Journey
+
+- Automatic journey generation.
+- Adventure map.
+- Sequential stage locking.
+- Sequential lesson unlocking.
+- Lesson structure.
+- Learning progress.
+- Final assessments.
+
+Phase 4: Learning Activities
+
+- Listening.
+- Reading.
+- Writing.
+- Matching.
+- Sentence building.
+- Interactive exercises.
+- Memory challenges.
+
+Phase 5: AI and Voice
+
+- AI Personal Teacher.
+- Natural voice generation.
+- Listening exercises.
+- Speaking practice.
+- Pronunciation analysis.
+- Interactive conversations.
+- Proactive AI challenges.
+
+Phase 6: Gamification
+
+- Player character.
+- Character customization.
+- XP.
+- Levels.
+- Virtual currency.
+- Achievements.
+- Badges.
+- Streaks.
+- Treasure chests.
+- Personal virtual world.
+
+Phase 7: Advanced Experiences
+
+- Interactive Story Mode.
+- Detective Missions.
+- Word Journey Radio.
+- Daily Adventures.
+- Side Quests.
+- Smart Review.
+- Forgetting Detection.
+
+Phase 8: Administration and Support
+
+- Admin dashboard.
+- Content management.
+- Student support.
+- Support replies.
+- Permissions.
+
+Phase 9: Testing and Final Optimization
+
+Test the entire application.
+
+Verify:
+
+- Registration and login.
+- Google authentication.
+- File uploads.
+- Vocabulary extraction.
+- Vocabulary editing and saving.
+- Automatic stage generation.
+- Lesson progression.
+- Stage locking.
+- Final assessments.
+- Next-stage unlocking.
+- XP calculations.
+- Rewards.
+- Revision scheduling.
+- AI teacher.
+- Voice features.
+- Student data separation.
+- Mobile responsiveness.
+- Error handling.
+
+Fix identified issues before considering the application complete.
+
+---
+
+34. FINAL DESIGN AND DEVELOPMENT PRIORITIES
+
+The application must follow these priorities:
+
+Priority 1: Learning Quality
+The student must genuinely learn, understand, remember, and use English vocabulary.
+
+Priority 2: Clear Organization
+Every feature must be easy to find and understand.
+
+Priority 3: Progressive Learning
+Students must follow the required learning path without skipping stages or mandatory lessons.
+
+Priority 4: Natural Audio
+English pronunciation and voice quality must be natural and consistent.
+
+Priority 5: Real Gamification
+Rewards and character progression must reflect genuine learning achievements.
+
+Priority 6: Reliability
+Accounts, uploads, saved progress, and learning data must work correctly.
+
+Priority 7: Performance
+The application must run smoothly on mobile phones and tablets.
+
+---
+
+35. FINAL PRODUCT VISION
+
+Word Journey must feel like a complete English-learning adventure.
+
+A student uploads their curriculum vocabulary, and the application automatically transforms it into a structured journey.
+
+The student begins at the first stage.
+
+They learn vocabulary, listen, read, speak, write, solve challenges, and interact with the AI teacher.
+
+They complete every required lesson.
+
+They pass the stage assessment.
+
+The next stage unlocks.
+
+They earn XP, collect rewards, customize their character, explore new worlds, solve mysteries, and improve their English skills.
+
+The application must combine educational effectiveness with an enjoyable, organized, and visually impressive experience.
+
+FINAL CORE RULE
+
+Build a complete, functional, secure, mobile-friendly English learning adventure.
+
+Do not sacrifice learning quality for visual effects.
+
+Do not sacrifice clarity for too many features.
+
+Do not allow optional activities to replace mandatory learning.
+
+Do not allow students to skip the required journey.
+
+Every screen must have a clear purpose.
+
+Every feature must work as intended.
+
+Every stage must move the student closer to mastering English.
+
+WORD JOURNEY: LEARN → PLAY → EARN → EVOLVE → EXPLORE → MASTER ENGLISH.

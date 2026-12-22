@@ -1,0 +1,8 @@
+{
+  "name": "Remix Word Journey",
+  "description": "مغامرة تفاعلية لتعلّم مفردات اللغة الإنجليزية بالذكاء الاصطناعي مع خرائط مراحل متدرجة، نطق طبيعي، مراجعة ذكية، وقصص ومهام مشوقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

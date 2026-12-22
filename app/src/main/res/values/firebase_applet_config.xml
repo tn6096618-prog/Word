@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-wordjour-b6371a71-fa40-45e4-8a1d-89cb1f950a45</string>
+    <string name="recaptcha_site_key" translatable="false">6LcUT04uAAAAACiV4xMv4TNjO7Hc6j73d4dUrJIZ</string>
+</resources>
